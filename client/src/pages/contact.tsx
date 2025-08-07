@@ -116,7 +116,7 @@ Krishna Cabs Website
     `.trim();
 
     // Create mailto URL
-    const mailtoUrl = `mailto:support@krishnacabspvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     
     // Open user's email client
     window.location.href = mailtoUrl;
@@ -163,7 +163,7 @@ Krishna Cabs Website
     `.trim();
 
     // Create mailto URL
-    const mailtoUrl = `mailto:support@krishnacabspvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     
     // Open user's email client
     window.location.href = mailtoUrl;
@@ -186,7 +186,7 @@ Krishna Cabs Website
     {
       icon: Mail,
       title: "Email",
-      value: "support@krishnacabspvtltd.com",
+      value: "abhijit@krishnacabpvtltd.com",
       description: "Send us your requirements and we'll respond quickly"
     },
     {
@@ -498,10 +498,10 @@ Krishna Cabs Website
                     <Button 
                       variant="outline" 
                       className="w-full"
-                      onClick={() => window.location.href = 'mailto:support@krishnacabspvtltd.com'}
+                      onClick={() => window.location.href = 'mailto:abhijit@krishnacabpvtltd.com'}
                     >
                       <Mail className="w-4 h-4 mr-2" />
-                      Email: support@krishnacabspvtltd.com
+                      Email: abhijit@krishnacabpvtltd.com
                     </Button>
                   </div>
                 </CardContent>

@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
+import { checkDatabaseHealth } from "./database";
 
 const contactFormSchema = z.object({
   firstName: z.string().min(1),
@@ -26,35 +27,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = contactFormSchema.parse(req.body);
       
-      // Send email to bookings@krishnacabspvtltd.com
-      console.log("Contact form submission sent to bookings@krishnacabspvtltd.com:", validatedData);
+      // Create mailto link for contact form
+      const subject = encodeURIComponent(`New Contact Form Submission from ${validatedData.firstName} ${validatedData.lastName}`);
+      const body = encodeURIComponent(`
+New Contact Form Submission
+
+Name: ${validatedData.firstName} ${validatedData.lastName}
+Email: ${validatedData.email}
+Phone: ${validatedData.phone}
+Service Required: ${validatedData.serviceRequired}
+Message: ${validatedData.message}
+
+---
+This message was sent from the Krishna Cabs website contact form.
+      `);
       
-      // In a real application, you would integrate with an email service like:
-      // - Nodemailer with SMTP
-      // - SendGrid
-      // - AWS SES
-      // - Resend
-      // 
-      // Example implementation would be:
-      // await sendEmail({
-      //   to: 'bookings@krishnacabspvtltd.com',
-      //   subject: `New Contact Form Submission from ${validatedData.firstName} ${validatedData.lastName}`,
-      //   html: `
-      //     <h2>New Contact Form Submission</h2>
-      //     <p><strong>Name:</strong> ${validatedData.firstName} ${validatedData.lastName}</p>
-      //     <p><strong>Email:</strong> ${validatedData.email}</p>
-      //     <p><strong>Phone:</strong> ${validatedData.phone}</p>
-      //     <p><strong>Service Required:</strong> ${validatedData.serviceRequired}</p>
-      //     <p><strong>Message:</strong> ${validatedData.message}</p>
-      //   `
-      // });
+      const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
       
-      // Simulate processing time
-      await new Promise(resolve => setTimeout(resolve, 500));
+      console.log("Contact form submission:", validatedData);
+      console.log("Mailto URL:", mailtoUrl);
       
       res.json({ 
         success: true, 
-        message: "Thank you for your message! We will contact you shortly." 
+        message: "Thank you for your message! We will contact you shortly.",
+        mailtoUrl: mailtoUrl
       });
     } catch (error) {
       console.error("Contact form error:", error);
@@ -70,30 +66,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = bookingFormSchema.parse(req.body);
       
-      // Send booking request to bookings@krishnacabspvtltd.com
-      console.log("Booking form submission sent to bookings@krishnacabspvtltd.com:", validatedData);
+      // Create mailto link for booking form
+      const subject = encodeURIComponent(`New Booking Request - ${validatedData.serviceType}`);
+      const body = encodeURIComponent(`
+New Booking Request
+
+Service Type: ${validatedData.serviceType}
+Vehicle Type: ${validatedData.vehicleType}
+Pickup Location: ${validatedData.pickupLocation}
+Drop Location: ${validatedData.dropLocation}
+Date: ${validatedData.date}
+Time: ${validatedData.time}
+
+---
+This message was sent from the Krishna Cabs website booking form.
+      `);
       
-      // In a real application, you would integrate with an email service to send booking details:
-      // await sendEmail({
-      //   to: 'bookings@krishnacabspvtltd.com',
-      //   subject: `New Booking Request - ${validatedData.serviceType}`,
-      //   html: `
-      //     <h2>New Booking Request</h2>
-      //     <p><strong>Service Type:</strong> ${validatedData.serviceType}</p>
-      //     <p><strong>Vehicle Type:</strong> ${validatedData.vehicleType}</p>
-      //     <p><strong>Pickup Location:</strong> ${validatedData.pickupLocation}</p>
-      //     <p><strong>Drop Location:</strong> ${validatedData.dropLocation}</p>
-      //     <p><strong>Date:</strong> ${validatedData.date}</p>
-      //     <p><strong>Time:</strong> ${validatedData.time}</p>
-      //   `
-      // });
+      const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
       
-      // Simulate processing time
-      await new Promise(resolve => setTimeout(resolve, 500));
+      console.log("Booking form submission:", validatedData);
+      console.log("Mailto URL:", mailtoUrl);
       
       res.json({ 
         success: true, 
-        message: "Thank you for your booking request! We will contact you shortly with available options." 
+        message: "Thank you for your booking request! We will contact you shortly with available options.",
+        mailtoUrl: mailtoUrl
       });
     } catch (error) {
       console.error("Booking form error:", error);
@@ -105,8 +102,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Health check endpoint
-  app.get("/api/health", (req, res) => {
-    res.json({ status: "OK", timestamp: new Date().toISOString() });
+  app.get("/api/health", async (req, res) => {
+    try {
+      const dbHealth = await checkDatabaseHealth();
+      
+      res.json({ 
+        status: "OK", 
+        timestamp: new Date().toISOString(),
+        database: dbHealth,
+        environment: process.env.NODE_ENV || 'development'
+      });
+    } catch (error) {
+      res.status(500).json({ 
+        status: "ERROR", 
+        timestamp: new Date().toISOString(),
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
   });
 
   const httpServer = createServer(app);

@@ -83,7 +83,7 @@ Krishna Cabs Website
     `.trim();
 
     // Create mailto URL
-    const mailtoUrl = `mailto:support@krishnacabspvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     
     // Open user's email client
     window.location.href = mailtoUrl;
