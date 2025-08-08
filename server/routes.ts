@@ -42,7 +42,7 @@ Message: ${validatedData.message}
 This message was sent from the Krishna Cabs website contact form.
       `);
       
-      const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
+      const mailtoUrl = `mailto:bookings@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
       
       console.log("Contact form submission:", validatedData);
       console.log("Mailto URL:", mailtoUrl);
@@ -82,7 +82,7 @@ Time: ${validatedData.time}
 This message was sent from the Krishna Cabs website booking form.
       `);
       
-      const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
+      const mailtoUrl = `mailto:bookings@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
       
       console.log("Booking form submission:", validatedData);
       console.log("Mailto URL:", mailtoUrl);

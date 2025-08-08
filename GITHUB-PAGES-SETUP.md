@@ -87,7 +87,7 @@ npm run deploy
 
 #### **Form Functionality:**
 - Contact and booking forms will open the user's email client
-- Emails will be sent to `abhijit@krishnacabpvtltd.com`
+- Emails will be sent to `bookings@krishnacabpvtltd.com`
 - No server-side processing required
 
 ### **7. Troubleshooting**

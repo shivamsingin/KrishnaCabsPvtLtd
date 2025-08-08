@@ -25,7 +25,7 @@ Message: ${sampleData.message}
 This message was sent from the Krishna Cabs website contact form.
   `);
   
-  const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
+  const mailtoUrl = `mailto:bookings@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
   
   console.log("=== CONTACT FORM TEST ===");
   console.log("Sample Data:", sampleData);
@@ -63,7 +63,7 @@ Time: ${sampleData.time}
 This message was sent from the Krishna Cabs website booking form.
   `);
   
-  const mailtoUrl = `mailto:abhijit@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
+  const mailtoUrl = `mailto:bookings@krishnacabpvtltd.com?subject=${subject}&body=${body}`;
   
   console.log("=== BOOKING FORM TEST ===");
   console.log("Sample Data:", sampleData);
@@ -81,5 +81,5 @@ testContactForm();
 testBookingForm();
 
 console.log("✅ Form testing complete!");
-console.log("📧 All forms now send to: abhijit@krishnacabpvtltd.com");
+console.log("📧 All forms now send to: bookings@krishnacabpvtltd.com");
 console.log("🔗 Mailto links will open the user's default email client"); 

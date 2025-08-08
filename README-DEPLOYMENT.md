@@ -23,7 +23,7 @@ NODE_ENV=production
 PORT=5000
 SENDGRID_API_KEY=your_sendgrid_api_key
 EMAIL_FROM=noreply@krishnacabs.com
-EMAIL_TO=abhijit@krishnacabpvtltd.com
+EMAIL_TO=bookings@krishnacabpvtltd.com
 SESSION_SECRET=your_random_secret_string
 ```
 
@@ -121,7 +121,7 @@ npm run db:push
 ```
 SENDGRID_API_KEY=your_api_key
 EMAIL_FROM=noreply@krishnacabs.com
-EMAIL_TO=abhijit@krishnacabpvtltd.com
+EMAIL_TO=bookings@krishnacabpvtltd.com
 ```
 
 ### Альтернативы:

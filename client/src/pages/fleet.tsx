@@ -116,16 +116,27 @@ export default function Fleet() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-krishna-black to-krishna-gray text-white">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 text-white overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-krishna-black/90 to-krishna-gray/90 z-10"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&q=80')`
+          }}
+        ></div>
+        
+        <div className="container mx-auto px-4 relative z-20">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="font-bold text-5xl mb-6 text-gray-800">Our Premium Fleet</h1>
-            <p className="text-xl text-gray-800 mb-8">
-              Discover our extensive range of well-maintained vehicles designed to meet diverse transportation needs. 
-              From fuel-efficient sedans to luxury SUVs, each vehicle in our fleet is regularly serviced and sanitized 
-              to ensure the highest standards of safety, comfort, and reliability for our valued customers. Our professional 
-              chauffeurs are trained to provide exceptional service while maintaining the pristine condition of every vehicle.
-            </p>
+            <div className="bg-black/80 backdrop-blur-sm rounded-lg p-8 mb-8">
+              <h1 className="font-bold text-5xl mb-6 text-white">Our Premium Fleet</h1>
+              <p className="text-xl text-white mb-8">
+                Discover our extensive range of well-maintained vehicles designed to meet diverse transportation needs. 
+                From fuel-efficient sedans to luxury SUVs, each vehicle in our fleet is regularly serviced and sanitized 
+                to ensure the highest standards of safety, comfort, and reliability for our valued customers. Our professional 
+                chauffeurs are trained to provide exceptional service while maintaining the pristine condition of every vehicle.
+              </p>
+            </div>
             <Link href="/contact">
               <Button className="bg-krishna-gold text-gray-900 hover:bg-yellow-500 px-8 py-4 text-lg">
                 Book Your Vehicle
@@ -251,8 +262,8 @@ export default function Fleet() {
       {/* Booking CTA */}
       <section className="py-20 bg-krishna-black text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-bold text-4xl mb-6 text-gray-800">Ready to Book Your Perfect Vehicle?</h2>
-          <p className="text-xl text-gray-800 mb-8 max-w-3xl mx-auto">
+          <h2 className="font-bold text-4xl mb-6 text-white">Ready to Book Your Perfect Vehicle?</h2>
+          <p className="text-xl text-white mb-8 max-w-3xl mx-auto">
             Choose from our extensive fleet of premium vehicles and experience the difference of professional 
             chauffeur-driven transportation. Book now for immediate availability or schedule your future travels with confidence.
           </p>

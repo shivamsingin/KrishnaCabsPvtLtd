@@ -6,7 +6,7 @@
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS
 - **Backend**: Express.js + TypeScript
 - **Database**: PostgreSQL with Drizzle ORM
-- **Email**: Mailto links to abhijit@krishnacabpvtltd.com
+- **Email**: Mailto links to bookings@krishnacabpvtltd.com
 - **Deployment**: Ready for multiple platforms
 
 ## ✅ Pre-Deployment Improvements Made
@@ -19,7 +19,7 @@
 
 ### 2. **Email Functionality**
 - ✅ Mailto links for contact and booking forms
-- ✅ Forms send data to abhijit@krishnacabpvtltd.com
+- ✅ Forms send data to bookings@krishnacabpvtltd.com
 - ✅ Pre-filled subject and body content
 - ✅ No external email service required
 
@@ -75,7 +75,7 @@ docker run -p 5000:5000 -e DATABASE_URL=your_db_url krishna-rides
 DATABASE_URL=postgresql://username:password@host:port/database
 
 # Email Service (using mailto links)
-# Forms will create mailto links to abhijit@krishnacabpvtltd.com
+# Forms will create mailto links to bookings@krishnacabpvtltd.com
 
 # Server Configuration
 NODE_ENV=production

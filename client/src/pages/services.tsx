@@ -54,16 +54,27 @@ export default function Services() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-krishna-black to-krishna-gray text-white">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 text-white overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-krishna-black/90 to-krishna-gray/90 z-10"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&q=80')`
+          }}
+        ></div>
+        
+        <div className="container mx-auto px-4 relative z-20">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="font-bold text-5xl mb-6 text-gray-800">Our Premium Services</h1>
-            <p className="text-xl text-gray-800 mb-8">
-              Krishna Cabs Pvt Ltd provides comprehensive car rental and chauffeur services across Ahmedabad and Gujarat. 
-              Our professional transportation solutions cater to business executives, corporate travelers, and individuals 
-              seeking reliable, comfortable, and punctual travel experiences. With a focus on safety, comfort, and customer 
-              satisfaction, we have established ourselves as the premier choice for luxury car rentals in the region.
-            </p>
+            <div className="bg-black/80 backdrop-blur-sm rounded-lg p-8 mb-8">
+              <h1 className="font-bold text-5xl mb-6 text-white">Our Premium Services</h1>
+              <p className="text-xl text-white mb-8">
+                Krishna Cabs Pvt Ltd provides comprehensive car rental and chauffeur services across Ahmedabad and Gujarat. 
+                Our professional transportation solutions cater to business executives, corporate travelers, and individuals 
+                seeking reliable, comfortable, and punctual travel experiences. With a focus on safety, comfort, and customer 
+                satisfaction, we have established ourselves as the premier choice for luxury car rentals in the region.
+              </p>
+            </div>
             <Link href="/contact">
               <Button className="bg-krishna-gold text-gray-900 hover:bg-yellow-500 px-8 py-4 text-lg">
                 Book Your Service
@@ -170,10 +181,15 @@ export default function Services() {
               </Link>
             </div>
             
-            <div>
+            <div className="space-y-6">
               <img
                 src={corporateServiceImage}
                 alt="Professional corporate car service with luxury vehicle and uniformed chauffeur"
+                className="rounded-xl shadow-lg w-full"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80"
+                alt="Luxury car fleet for premium transportation services"
                 className="rounded-xl shadow-lg w-full"
               />
             </div>
