@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoImage from "@assets/logo_1754260864219.jpg";
+import logoImage from "@assets/kcpl-logo.jpg";
 
 export default function Header() {
   const [location] = useLocation();
@@ -36,7 +36,7 @@ export default function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <img 
               src={logoImage} 
-              alt="Krishna Cabs Logo" 
+              alt="KCPL Logo" 
               className="w-12 h-12 object-contain"
             />
             <div>

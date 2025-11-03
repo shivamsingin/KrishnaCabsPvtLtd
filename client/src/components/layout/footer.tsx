@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 
-import logoImage from "@assets/logo_1754260864219.jpg";
+import logoImage from "@assets/kcpl-logo.jpg";
 
 export default function Footer() {
   return (
@@ -12,7 +12,7 @@ export default function Footer() {
             <div className="flex items-center space-x-2 mb-4">
               <img 
                 src={logoImage} 
-                alt="Krishna Cabs Logo" 
+                alt="KCPL Logo" 
                 className="w-10 h-10 object-contain"
               />
               <div>
